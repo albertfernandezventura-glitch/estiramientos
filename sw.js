@@ -1,6 +1,6 @@
 // Cambia este número cuando modifiques index.html, styles.css o app.js
 // para que los móviles descarguen la versión nueva.
-const VERSION = 'v3';
+const VERSION = 'v4';
 const CACHE = `estiramientos-${VERSION}`;
 
 const CORE = [
@@ -43,25 +43,32 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
 
-  // exercises.json: primero red (para ver tus cambios), si no hay conexión usa la copia
-  if (url.pathname.endsWith('/exercises.json')) {
+  // Código, estilos, página y exercises.json: primero la red (así ves siempre la última versión);
+  // si no hay conexión (o tarda más de 4 s) usa la copia guardada.
+  const d = req.destination;
+  if (req.mode === 'navigate' || url.pathname.endsWith('/exercises.json') ||
+      d === 'script' || d === 'style' || d === 'manifest') {
     event.respondWith(redPrimero(req));
     return;
   }
-  // Resto: responde desde caché al instante y actualiza en segundo plano
+  // Imágenes: desde caché al instante y se actualizan en segundo plano
   event.respondWith(cachePrimeroYActualiza(req));
 });
 
 async function redPrimero(req) {
   const cache = await caches.open(CACHE);
   try {
-    const res = await fetch(req, { cache: 'no-cache' });
+    const res = await Promise.race([
+      fetch(req, { cache: 'no-cache' }),
+      new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 4000)),
+    ]);
     if (res.ok) cache.put(req, res.clone());
     return res;
   } catch {
-    const hit = await cache.match(req);
+    const hit = await cache.match(req, { ignoreSearch: true });
     if (hit) return hit;
-    throw new Error('Sin conexión y sin copia');
+    if (req.mode === 'navigate') return (await cache.match('index.html')) || Response.error();
+    return Response.error();
   }
 }
 
