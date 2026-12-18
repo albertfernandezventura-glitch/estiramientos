@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Estiramientos</title>
+  <meta name="description" content="Rutina diaria de estiramientos">
+  <meta name="theme-color" content="#f4f7f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1514" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="top-row">
+      <h1 id="fecha">Hoy</h1>
+    </div>
+    <div class="progress" id="progreso-wrap">
+      <div class="progress-text">
+        <strong id="progreso-total">0/0 completados</strong>
+        <span id="progreso-detalle"></span>
+      </div>
+      <div class="bar"><div class="bar-fill" id="bar-fill"></div></div>
+    </div>
+  </header>
+
+  <main>
+    <section id="vista-hoy" class="vista" aria-label="Hoy">
+      <div id="lista" class="lista"></div>
+      <p id="error" class="aviso" hidden></p>
+    </section>
+
+    <section id="vista-historial" class="vista" aria-label="Historial" hidden>
+      <div class="cal-head">
+        <button class="icon-btn" id="mes-prev" aria-label="Mes anterior">‹</button>
+        <h2 id="mes-titulo"></h2>
+        <button class="icon-btn" id="mes-next" aria-label="Mes siguiente">›</button>
+      </div>
+      <div class="cal-grid cal-dow" aria-hidden="true">
+        <span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span>
+      </div>
+      <div class="cal-grid" id="cal"></div>
+      <ul class="leyenda">
+        <li><i class="dot d-full"></i>Las dos sesiones</li>
+        <li><i class="dot d-half"></i>Una sesión</li>
+        <li><i class="dot d-none"></i>Ninguna</li>
+      </ul>
+      <div class="detalle" id="detalle" aria-live="polite"></div>
+      <p class="resumen" id="resumen-mes"></p>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="Secciones">
+    <button class="tab" data-vista="hoy" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12l2 2 4-4M5 4h14a1 1 0 011 1v14a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Hoy
+    </button>
+    <button class="tab" data-vista="historial">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a1 1 0 011-1h14a1 1 0 011 1v12a1 1 0 01-1 1H5a1 1 0 01-1-1V7zM4 10h16M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Historial
+    </button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
