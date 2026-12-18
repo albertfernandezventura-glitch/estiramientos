@@ -1,42 +1,67 @@
 [
   {
-    "nombre": "Cuello lateral",
-    "descripcion": "30 seg cada lado",
-    "imagen": "images/01-cuello.svg"
+    "nombre": "Postura contra la pared",
+    "descripcion": "Espalda pegada, abdomen activo · 30 seg",
+    "imagen": "images/Postura 2.png"
   },
   {
-    "nombre": "Hombro cruzado",
-    "descripcion": "30 seg cada brazo",
-    "imagen": "images/02-hombros.svg"
+    "nombre": "Extensión de cuello",
+    "descripcion": "Cabeza atrás, espalda recta · 20 seg",
+    "imagen": "images/Postura 1.png"
   },
   {
-    "nombre": "Pecho en la puerta",
-    "descripcion": "30 seg cada lado",
-    "imagen": "images/03-pecho.svg"
+    "nombre": "Rotación con banda elástica",
+    "descripcion": "10 repeticiones cada lado",
+    "imagen": "images/Postura 3.png"
   },
   {
-    "nombre": "Gato-vaca",
-    "descripcion": "10 repeticiones lentas",
-    "imagen": "images/04-gato-vaca.svg"
+    "nombre": "Piernas arriba",
+    "descripcion": "Espalda apoyada · 1 min",
+    "imagen": "images/General 6.png"
+  },
+  {
+    "nombre": "Rodillas al pecho (bebé feliz)",
+    "descripcion": "Agarra los pies · 30 seg",
+    "imagen": "images/General 1.png"
   },
   {
     "nombre": "Postura del niño",
-    "descripcion": "40 seg",
-    "imagen": "images/05-nino.svg"
+    "descripcion": "Brazos estirados al frente · 40 seg",
+    "imagen": "images/General 2.png"
   },
   {
-    "nombre": "Zancada de cadera",
-    "descripcion": "30 seg cada pierna",
-    "imagen": "images/06-cadera.svg"
+    "nombre": "Cobra suave",
+    "descripcion": "Pecho abierto, caderas en el suelo · 20 seg",
+    "imagen": "images/General 3.png"
   },
   {
-    "nombre": "Cuádriceps de pie",
+    "nombre": "Paloma (cadera)",
     "descripcion": "30 seg cada pierna",
-    "imagen": "images/07-cuadriceps.svg"
+    "imagen": "images/General 4.png"
   },
   {
-    "nombre": "Isquiotibiales sentado",
-    "descripcion": "30 seg cada pierna",
-    "imagen": "images/08-isquios.svg"
+    "nombre": "Plancha lateral",
+    "descripcion": "20 seg cada lado",
+    "imagen": "images/General 5.png"
+  },
+  {
+    "nombre": "Espalda y abdomen sobre pelota",
+    "descripcion": "Extensión suave · 20 seg",
+    "imagen": "images/Espalda y abdomen.jpg"
+  },
+  {
+    "nombre": "Lengua fuera (fascia facial)",
+    "descripcion": "Saca la lengua con fuerza · 10 repeticiones",
+    "imagen": "images/Fascia 1.png"
+  },
+  {
+    "nombre": "Masaje de mandíbula",
+    "descripcion": "Presiona con los nudillos · 30 seg",
+    "imagen": "images/Fascia 2.png"
+  },
+  {
+    "nombre": "Masaje facial",
+    "descripcion": "Con las yemas, en círculos suaves · 1 min",
+    "imagen": "images/Masaje.png"
   }
 ]

@@ -2,7 +2,7 @@
   'use strict';
 
   const STORE_KEY = 'estiramientos.v1';
-  const SESIONES = { m: 'Mañana', n: 'Noche' };
+  const SESIONES = { m: '1', n: '2' };  // etiquetas visibles; las claves m/n son internas
 
   let ejercicios = [];          // [{id, nombre, descripcion, imagen}]
   let dias = cargar();          // { 'YYYY-MM-DD': { m: [ids], n: [ids], t: total } }
@@ -72,7 +72,7 @@
 
   function botonCheck(e, s) {
     const on = registro(hoyKey)[s].includes(e.id);
-    return `<button class="check" data-ex="${e.id}" data-s="${s}" aria-pressed="${on}" aria-label="${SESIONES[s]}: ${escapar(e.nombre)}">
+    return `<button class="check" data-ex="${e.id}" data-s="${s}" aria-pressed="${on}" aria-label="Sesión ${SESIONES[s]}: ${escapar(e.nombre)}">
       <span class="box">${ICON_CHECK}</span><span class="label">${SESIONES[s]}</span></button>`;
   }
   function escapar(s) {
@@ -114,7 +114,7 @@
     const m = marcados(hoyKey, 'm'), n = marcados(hoyKey, 'n');
     const hechos = m + n, total = t * 2;
     $('progreso-total').textContent = `${hechos}/${total} completados`;
-    $('progreso-detalle').textContent = `Mañana ${m}/${t} · Noche ${n}/${t}`;
+    $('progreso-detalle').textContent = `Sesión 1: ${m}/${t} · Sesión 2: ${n}/${t}`;
     const fill = $('bar-fill');
     fill.style.width = total ? `${(hechos / total) * 100}%` : '0';
     fill.classList.toggle('done', total > 0 && hechos === total);
@@ -185,7 +185,7 @@
     const t = totalDia(k);
     const tieneDatos = !!dias[k];
     $('detalle').innerHTML = `<b>${cap(f)}</b><span>` + (tieneDatos
-      ? `Mañana ${marcados(k, 'm')}/${t} · Noche ${marcados(k, 'n')}/${t}`
+      ? `Sesión 1: ${marcados(k, 'm')}/${t} · Sesión 2: ${marcados(k, 'n')}/${t}`
       : 'Sin registros este día') + '</span>';
   }
 

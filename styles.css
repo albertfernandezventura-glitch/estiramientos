@@ -81,8 +81,8 @@ main { padding: 14px 16px 24px; max-width: 640px; margin: 0 auto; }
 }
 .card.hecho { border-color: var(--full); }
 
-.media { aspect-ratio: 16 / 10; background: var(--btn-bg); position: relative; }
-.media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.media { background: var(--btn-bg); position: relative; min-height: 180px; display: flex; align-items: center; justify-content: center; }
+.media img { width: 100%; height: auto; max-height: 60vh; object-fit: contain; display: block; }
 .media .sin-imagen {
   position: absolute; inset: 0; display: grid; place-items: center;
   color: var(--muted); font-size: 2.4rem; font-weight: 700;
@@ -113,7 +113,7 @@ main { padding: 14px 16px 24px; max-width: 640px; margin: 0 auto; }
 .check .box svg { width: 20px; height: 20px; opacity: 0; transform: scale(.4); transition: transform .2s, opacity .15s; }
 .check[data-s="m"] { color: var(--morning); }
 .check[data-s="n"] { color: var(--night); }
-.check .label { color: var(--text); }
+.check .label { color: var(--text); font-size: 1.5rem; font-weight: 700; }
 
 .check[aria-pressed="true"][data-s="m"] { background: var(--morning-bg); border-color: var(--morning); }
 .check[aria-pressed="true"][data-s="n"] { background: var(--night-bg); border-color: var(--night); }

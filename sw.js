@@ -1,6 +1,6 @@
 // Cambia este número cuando modifiques index.html, styles.css o app.js
 // para que los móviles descarguen la versión nueva.
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = `estiramientos-${VERSION}`;
 
 const CORE = [
