@@ -1,0 +1,42 @@
+[
+  {
+    "nombre": "Cuello lateral",
+    "descripcion": "30 seg cada lado",
+    "imagen": "images/01-cuello.svg"
+  },
+  {
+    "nombre": "Hombro cruzado",
+    "descripcion": "30 seg cada brazo",
+    "imagen": "images/02-hombros.svg"
+  },
+  {
+    "nombre": "Pecho en la puerta",
+    "descripcion": "30 seg cada lado",
+    "imagen": "images/03-pecho.svg"
+  },
+  {
+    "nombre": "Gato-vaca",
+    "descripcion": "10 repeticiones lentas",
+    "imagen": "images/04-gato-vaca.svg"
+  },
+  {
+    "nombre": "Postura del niño",
+    "descripcion": "40 seg",
+    "imagen": "images/05-nino.svg"
+  },
+  {
+    "nombre": "Zancada de cadera",
+    "descripcion": "30 seg cada pierna",
+    "imagen": "images/06-cadera.svg"
+  },
+  {
+    "nombre": "Cuádriceps de pie",
+    "descripcion": "30 seg cada pierna",
+    "imagen": "images/07-cuadriceps.svg"
+  },
+  {
+    "nombre": "Isquiotibiales sentado",
+    "descripcion": "30 seg cada pierna",
+    "imagen": "images/08-isquios.svg"
+  }
+]
