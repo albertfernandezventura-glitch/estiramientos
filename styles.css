@@ -81,7 +81,7 @@ main { padding: 14px 16px 24px; max-width: 640px; margin: 0 auto; }
 }
 .card.hecho { border-color: var(--full); }
 
-.media { background: var(--btn-bg); position: relative; min-height: 180px; display: flex; align-items: center; justify-content: center; }
+.media { background: var(--btn-bg); position: relative; min-height: 180px; display: grid; grid-template-columns: repeat(var(--n, 1), 1fr); gap: 2px; align-items: center; }
 .media img { width: 100%; height: auto; max-height: 60vh; object-fit: contain; display: block; }
 .media .sin-imagen {
   position: absolute; inset: 0; display: grid; place-items: center;

@@ -1,6 +1,6 @@
 // Cambia este número cuando modifiques index.html, styles.css o app.js
 // para que los móviles descarguen la versión nueva.
-const VERSION = 'v4';
+const VERSION = 'v5';
 const CACHE = `estiramientos-${VERSION}`;
 
 const CORE = [
@@ -22,7 +22,7 @@ self.addEventListener('install', (event) => {
     // Guarda también las imágenes de los ejercicios para uso sin conexión
     try {
       const lista = await (await fetch('exercises.json', { cache: 'no-cache' })).json();
-      const imgs = (Array.isArray(lista) ? lista : lista.ejercicios || []).map((e) => e.imagen).filter(Boolean);
+      const imgs = (Array.isArray(lista) ? lista : lista.ejercicios || []).flatMap((e) => e.imagenes || [e.imagen]).filter(Boolean);
       await Promise.all(imgs.map((u) => cache.add(u).catch(() => {})));
     } catch { /* se cachearán al usarse */ }
     await self.skipWaiting();

@@ -63,7 +63,8 @@
       let id = e.id || slug(e.nombre || `ejercicio-${i + 1}`) || `ejercicio-${i + 1}`;
       while (usados.has(id)) id += '-2';
       usados.add(id);
-      return { id, nombre: e.nombre || `Ejercicio ${i + 1}`, descripcion: e.descripcion || '', imagen: e.imagen || '' };
+      const imagenes = (Array.isArray(e.imagenes) ? e.imagenes : [e.imagen]).filter(Boolean);
+      return { id, nombre: e.nombre || `Ejercicio ${i + 1}`, descripcion: e.descripcion || '', imagenes };
     });
   }
 
@@ -83,21 +84,20 @@
     const cont = $('lista');
     cont.innerHTML = ejercicios.map((e, i) => `
       <article class="card" data-card="${e.id}">
-        <div class="media">
-          ${e.imagen ? `<img src="${escapar(e.imagen)}" alt="${escapar(e.nombre)}" loading="lazy">` : ''}
-          <div class="sin-imagen" ${e.imagen ? 'hidden' : ''}>${i + 1}</div>
+        <div class="media" style="--n:${Math.max(1, e.imagenes.length)}">
+          ${e.imagenes.map((src) => `<img src="${escapar(src)}" alt="${escapar(e.nombre)}" loading="lazy">`).join('')}
+          <div class="sin-imagen" ${e.imagenes.length ? 'hidden' : ''}>${i + 1}</div>
         </div>
         <div class="info"><h2>${escapar(e.nombre)}</h2><p>${escapar(e.descripcion)}</p></div>
         <div class="checks">${botonCheck(e, 'm')}${botonCheck(e, 'n')}</div>
       </article>`).join('');
-    // Si una imagen falla, se muestra el número en su lugar
+    // Si una imagen falla se quita; si no queda ninguna, se muestra el número
     cont.querySelectorAll('.media img').forEach((img) => {
-      img.addEventListener('error', () => { img.remove(); });
-    });
-    cont.querySelectorAll('.media').forEach((m) => {
-      const img = m.querySelector('img');
-      const ph = m.querySelector('.sin-imagen');
-      if (img) img.addEventListener('error', () => { ph.hidden = false; });
+      img.addEventListener('error', () => {
+        const m = img.parentElement;
+        img.remove();
+        if (!m.querySelector('img')) m.querySelector('.sin-imagen').hidden = false;
+      });
     });
     cont.querySelectorAll('.card').forEach(actualizarTarjeta);
     pintarProgreso();

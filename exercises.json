@@ -63,5 +63,42 @@
     "nombre": "Masaje facial",
     "descripcion": "Con las yemas, en círculos suaves · 1 min",
     "imagen": "images/Masaje.png"
+  },
+  {
+    "nombre": "Golf Swing",
+    "descripcion": "1 minuto",
+    "imagenes": [
+      "images/golf-swing-1.webp",
+      "images/golf-swing-2.webp"
+    ]
+  },
+  {
+    "nombre": "Trunk twist",
+    "descripcion": "1 minuto",
+    "imagenes": [
+      "images/trunk-twist-1.webp",
+      "images/trunk-twist-2.webp"
+    ]
+  },
+  {
+    "nombre": "Arms swing",
+    "descripcion": "1 minuto",
+    "imagenes": [
+      "images/arms-swing.webp"
+    ]
+  },
+  {
+    "nombre": "Hoops",
+    "descripcion": "1 minuto",
+    "imagenes": [
+      "images/hoops.webp"
+    ]
+  },
+  {
+    "nombre": "Sentadilla profunda",
+    "descripcion": "1 minuto",
+    "imagenes": [
+      "images/sentadilla-profunda.webp"
+    ]
   }
 ]
